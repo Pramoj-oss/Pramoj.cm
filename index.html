@@ -136,6 +136,30 @@ footer {
     background: #11182b;
     color: #aab3cb;
 }
+.light-mode {
+    background: #f3f5ff;
+    color: #172033;
+}
+
+.light-mode nav,
+.light-mode footer {
+    background: #dfe5ff;
+}
+
+.light-mode .hero {
+    background: linear-gradient(135deg, #e2e8ff, #ffffff);
+}
+
+.light-mode .hero p,
+.light-mode .about p,
+.light-mode .card p {
+    color: #35405a;
+}
+
+.light-mode .card {
+    background: #ffffff;
+    border-color: #cbd5ff;
+}
 </style>
 </head>
 
@@ -189,6 +213,22 @@ footer {
 <footer>
     Built with curiosity and code 🚀
 </footer>
+<button id="themeToggle" class="btn"
+style="position:fixed;bottom:20px;right:20px;z-index:10;">
+    🌙 Change Theme
+</button>
 
+<script>
+const toggle = document.getElementById("themeToggle");
+
+toggle.addEventListener("click", () => {
+    document.body.classList.toggle("light-mode");
+
+    toggle.textContent =
+        document.body.classList.contains("light-mode")
+        ? "🌙 Dark Mode"
+        : "☀️ Light Mode";
+});
+</script>
 </body>
 </html>
